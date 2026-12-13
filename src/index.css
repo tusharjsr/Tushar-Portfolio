@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Default Classy Warm Beige & Tan Brown Palette */
+:root,
+html.light {
+  --bg-canvas: #efe7db;
+  --bg-surface: #e4d8c6;
+  --bg-elevated: #f8f3ec;
+  --bg-glass: rgba(239, 231, 219, 0.84);
+  --ink-primary: #2b1e16;
+  --ink-secondary: #5c4738;
+  --ink-muted: #846d5b;
+  --border-hairline: rgba(43, 30, 22, 0.13);
+  --border-strong: rgba(43, 30, 22, 0.25);
+  --accent: #9a633a;
+  --accent-hover: #7f4f2c;
+  --accent-soft: rgba(154, 99, 58, 0.12);
+  --accent-glow: rgba(154, 99, 58, 0.28);
+  --accent-gold: #c69c6d;
+  --btn-ink: #faf6f0;
+  --status-live: #4c7344;
+  --status-live-soft: rgba(76, 115, 68, 0.12);
+  --grid-line: rgba(43, 30, 22, 0.048);
+  --card-shadow: 0 28px 72px -30px rgba(43, 30, 22, 0.24);
+  --dim-overlay: rgba(43, 30, 22, 0.22);
+}
+
+/* Optional Toggle: Classy Deep Espresso & Warm Camel Tan */
+html.dark {
+  --bg-canvas: #1a1410;
+  --bg-surface: #231b16;
+  --bg-elevated: #2c221b;
+  --bg-glass: rgba(26, 20, 16, 0.84);
+  --ink-primary: #f2e9dd;
+  --ink-secondary: #cabaa7;
+  --ink-muted: #988572;
+  --border-hairline: rgba(242, 233, 221, 0.12);
+  --border-strong: rgba(242, 233, 221, 0.24);
+  --accent: #c89666;
+  --accent-hover: #d7a97b;
+  --accent-soft: rgba(200, 150, 102, 0.15);
+  --accent-glow: rgba(200, 150, 102, 0.30);
+  --accent-gold: #dfbc94;
+  --btn-ink: #1a1410;
+  --status-live: #80a976;
+  --status-live-soft: rgba(128, 169, 118, 0.14);
+  --grid-line: rgba(242, 233, 221, 0.038);
+  --card-shadow: 0 32px 90px -30px rgba(0, 0, 0, 0.65);
+  --dim-overlay: rgba(14, 9, 6, 0.45);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--btn-ink);
+  }
+}
+
+/* Custom sleek warm scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Subtle architectural blueprint grid background */
+.bg-blueprint-grid {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Tactile fine linen paper grain overlay */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+html.dark .noise-overlay {
+  opacity: 0.032;
+}
+
+/* Warm espresso-tan harmonious grading for dark studio hardware renders */
+.img-warm-grade {
+  filter: sepia(0.22) saturate(0.82) contrast(0.96) brightness(1.01);
+}
+
+/* Outlined editorial stroke text */
+.text-stroke-ink {
+  -webkit-text-stroke: 1.2px var(--border-strong);
+  color: transparent;
+}
+
+.text-stroke-accent {
+  -webkit-text-stroke: 1.2px var(--accent);
+  color: transparent;
+}
+
+/* Tabular numbers utility */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly in horizontal strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print Stylesheet for CV Modal */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible !important;
+  }
+  #printable-resume {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #2b1e16 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
